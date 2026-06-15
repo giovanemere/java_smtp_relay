@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.sterling</groupId>
+    <artifactId>java-smtp-relay</artifactId>
+    <version>1.1.0</version>
+    <packaging>jar</packaging>
+    <name>Java SMTP Relay with MIME Extraction</name>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>11</maven.compiler.release>
+        <lib.dir>${project.basedir}/lib</lib.dir>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>local.libs</groupId>
+            <artifactId>subethasmtp</artifactId>
+            <version>3.1.7</version>
+            <scope>system</scope>
+            <systemPath>${lib.dir}/subethasmtp-3.1.7.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>local.libs</groupId>
+            <artifactId>javax.mail</artifactId>
+            <version>1.6.2</version>
+            <scope>system</scope>
+            <systemPath>${lib.dir}/javax.mail-1.6.2.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>local.libs</groupId>
+            <artifactId>activation</artifactId>
+            <version>1.1.1</version>
+            <scope>system</scope>
+            <systemPath>${lib.dir}/activation-1.1.1.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>local.libs</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>1.7.36</version>
+            <scope>system</scope>
+            <systemPath>${lib.dir}/slf4j-api-1.7.36.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>local.libs</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <version>1.7.36</version>
+            <scope>system</scope>
+            <systemPath>${lib.dir}/slf4j-simple-1.7.36.jar</systemPath>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.4.1</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>

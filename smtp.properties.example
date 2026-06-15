@@ -1,0 +1,41 @@
+# =============================================================================
+# SMTP Relay - configuración completa
+# Copia a smtp.properties junto al JAR y edita según necesidad.
+# Prioridad: argumentos CLI > variables de entorno > este archivo > defaults
+# =============================================================================
+
+# --- Escucha SMTP ---
+smtp.listen.host=0.0.0.0
+smtp.listen.port=2525
+
+# --- Almacenamiento de correo recibido ---
+smtp.data.dir=./mail-inbound
+smtp.store.eml=true
+smtp.store.attachments=true
+smtp.store.inline=true
+smtp.store.body=true
+# Subdirectorio por mensaje: {date}, {messageId}, {from}
+smtp.path.pattern={date}/{messageId}
+
+# --- Codificación (ASCII + tildes/UTF-8) ---
+# Charset por defecto si el mensaje no declara uno
+smtp.default.charset=UTF-8
+# Normalizar nombres de adjuntos a UTF-8 legible en Windows/Outlook
+smtp.filename.normalize=true
+
+# --- Relay upstream (opcional) ---
+# Desactivado por defecto: solo captura y extrae para revisar en Outlook
+smtp.relay.enabled=false
+smtp.relay.host=192.168.137.47
+smtp.relay.port=1025
+smtp.relay.starttls=false
+# smtp.relay.user=
+# smtp.relay.password=
+
+# --- Seguridad ---
+# Lista de prefijos IP permitidos (vacío = todos). Ej: 192.168.137.,10.236.
+# smtp.allowed.clients=192.168.137.,10.236.
+
+# --- Logs ---
+smtp.log.level=info
+smtp.log.ops.file=./logs/smtp-operations.log

@@ -1,0 +1,7 @@
+target/
+dist/
+mail-inbound/
+mail-inbound-test/
+logs/
+*.log
+smtp.properties
